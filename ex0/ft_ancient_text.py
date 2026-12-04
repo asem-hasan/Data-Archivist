@@ -8,7 +8,7 @@ if __name__ == "__main__":
         print(f"Accessing file ’{sys.argv[1]}’")
         try:
             file = open(sys.argv[1], "r")
-            print(f"---\n\n{file.read()}---")
+            print(f"---\n\n{file.read()}\n\n---")
             file.close()
             print(f"File ’{sys.argv[1]}’ closed.")
         except OSError as error:
