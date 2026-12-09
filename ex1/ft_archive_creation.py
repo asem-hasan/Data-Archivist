@@ -33,5 +33,6 @@ if __name__ == "__main__":
                 new_file.write(transform_content)
                 print(f"Saving data to ’{input_file}’")
                 print(f"Data saved in file ’{input_file}’.")
+                new_file.close()
         except OSError as error:
             print(f"Error opening file ’{sys.argv[1]}’: {error}")
