@@ -29,10 +29,13 @@ if __name__ == "__main__":
             if not input_file:
                 print("Not saving data.")
             else:
-                new_file = open(input_file, "w")
-                new_file.write(transform_content)
-                print(f"Saving data to ’{input_file}’")
-                print(f"Data saved in file ’{input_file}’.")
-                new_file.close()
+                try:
+                    new_file = open(input_file, "w")
+                    new_file.write(transform_content)
+                    print(f"Saving data to ’{input_file}’")
+                    print(f"Data saved in file ’{input_file}’.")
+                    new_file.close()
+                except OSError as error:
+                    print(f"Error opening file ’{new_file}’: {error}")
         except OSError as error:
             print(f"Error opening file ’{sys.argv[1]}’: {error}")
